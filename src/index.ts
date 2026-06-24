@@ -5,6 +5,15 @@ Bun.serve({
   async fetch(request: Request) {
     const url = new URL(request.url);
 
+    if (url.pathname === "/healthcheck") return new Response("All is okay!", {
+      status: 200,
+      headers: {
+        "Access-Control-Allow-Origin": request.headers.get("Origin") || "*",
+        "Access-Control-Allow-Methods": "*",
+        "Access-Control-Allow-Headers": request.headers.get("Access-Control-Request-Headers") || "*",
+        "Access-Control-Max-Age": "86400",
+      },
+    })
     if (url.pathname === "/" && url.searchParams.has("url")) {
       return handleCorsProxy(request, url);
     }

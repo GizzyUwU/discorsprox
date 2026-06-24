@@ -1,0 +1,13 @@
+services:
+  discorsprox:
+    build:
+      context: .
+    restart: always
+    ports:
+      - 5084:3000
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/healthcheck"]
+      interval: 2s
+      timeout: 2s
+      retries: 5
+      start_period: 4s
